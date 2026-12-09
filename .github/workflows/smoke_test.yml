@@ -1,0 +1,35 @@
+name: smoke_test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle_gpu
+
+jobs:
+  smoke_test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Kaggle CLI
+        run: pip install kaggle==2.2.5 six
+      - name: Run on Kaggle
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: scripts/run_kernel.sh kaggle/smoke_test daniellandi/gpu-eval-pipeline-smoke-test
+      - name: Show GPU report
+        run: cat output/gpu_report.txt
+      - name: Keep Kaggle output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaggle_output
+          path: output/
+          if-no-files-found: ignore
