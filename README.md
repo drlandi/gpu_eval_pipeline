@@ -1,6 +1,6 @@
 # gpu_eval_pipeline
 
-> **Work in progress.** The GPU smoke test and the judges work; no model has been evaluated yet.
+> **Work in progress.** The GPU smoke test and the judges work; the first model run is being set up.
 
 Batch evaluation of open LLMs on C programming tasks using free Kaggle T4 GPUs, triggered by GitHub Actions. Scored by tests, sanitizers and norminette, with resumable runs and reports on pass rate, time and GPU hours.
 
@@ -31,3 +31,7 @@ A judge that cannot catch a bug is worse than no judge, so `python judge/check_j
 ### Anti-cheating, and its limit
 
 A submission shares a process with its tests, so it could print a fake score or exit early with success. It is therefore compiled separately and may only call an allowlist of library functions and export the functions in the task header. This stops those tricks, but **it is not a sandbox**: model-written code must only run in a disposable session with no internet and no secrets.
+
+## Evaluating a model
+
+In the **Actions** tab, run `evaluate` and choose a model. Kaggle only writes the C code; a separate GitHub job with no secrets compiles and judges it. The report appears in the run summary.
