@@ -27,6 +27,8 @@ for ((i = 1; i <= max_polls; i++)); do
             ;;
         *ERROR* | *CANCEL*)
             kaggle kernels output "$kernel" -p output || true
+            echo "--- end of the Kaggle log ---"
+            tail -c 6000 output/*.log || true
             exit 1
             ;;
     esac

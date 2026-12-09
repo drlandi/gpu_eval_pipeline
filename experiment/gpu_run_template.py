@@ -38,6 +38,19 @@ def check_model():
         raise SystemExit(f"Different model file: {digest.hexdigest()}")
 
 
+def cuda_driver():
+    """Path of libcuda, which CMake does not find by itself on Kaggle."""
+    found = subprocess.run(
+        ["find", "/usr", "/opt", "-name", "libcuda.so*"],
+        capture_output=True, text=True).stdout.split()
+    found = [path for path in found if "i386" not in path]
+    if not found:
+        raise SystemExit("libcuda.so not found")
+    best = sorted(found, key=len)[0]
+    print("CUDA driver library:", best, flush=True)
+    return best
+
+
 def build_server():
     source = WORK / "llama.cpp"
     sh("git", "clone", "-q", "--filter=blob:none",
@@ -45,6 +58,7 @@ def build_server():
     sh("git", "-C", source, "checkout", "-q", JOB["llama_commit"])
     sh("cmake", "-S", source, "-B", source / "build", "-DGGML_CUDA=ON",
        "-DCMAKE_BUILD_TYPE=Release", "-DLLAMA_CURL=OFF",
+       f"-DCUDA_cuda_driver_LIBRARY={cuda_driver()}",
        stdout=subprocess.DEVNULL)
     sh("cmake", "--build", source / "build", "--target", "llama-server",
        "-j", "4", stdout=subprocess.DEVNULL)
