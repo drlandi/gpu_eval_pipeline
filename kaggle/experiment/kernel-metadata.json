@@ -1,0 +1,10 @@
+{
+  "id": "daniellandi/gpu-eval-pipeline-experiment",
+  "title": "gpu-eval-pipeline experiment",
+  "code_file": "experiment.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true
+}

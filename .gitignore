@@ -1,2 +1,4 @@
 __pycache__/
 kaggle/generate/generate.py
+kaggle/experiment/experiment.py
+experiment/c42/runs/

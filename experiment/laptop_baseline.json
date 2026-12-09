@@ -1,0 +1,195 @@
+{
+ "model": "Qwen2.5-Coder-3B-Instruct Q4_K_M",
+ "machine": "Intel i3-N305 laptop, CPU only",
+ "source_runs": [
+  "20261008-101046",
+  "20261008-110850",
+  "20261008-200528",
+  "20261009-115156"
+ ],
+ "solved": 11,
+ "tasks_total": 36,
+ "recorded_seconds": 16871.1,
+ "tasks": {
+  "abs_diff": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 67.1
+  },
+  "add": {
+   "verified_attempts": 3,
+   "attempts": 3,
+   "seconds": 30.9
+  },
+  "array_dup": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 262.9
+  },
+  "array_reverse": {
+   "verified_attempts": 3,
+   "attempts": 3,
+   "seconds": 35.9
+  },
+  "array_rotate": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 245.4
+  },
+  "array_unique_sorted": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 285.5
+  },
+  "base64_decode": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 1908.4
+  },
+  "base64_encode": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 778.0
+  },
+  "calc": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 1596.2
+  },
+  "clamp": {
+   "verified_attempts": 3,
+   "attempts": 3,
+   "seconds": 32.5
+  },
+  "count_digits": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 113.9
+  },
+  "count_words": {
+   "verified_attempts": 3,
+   "attempts": 3,
+   "seconds": 55.5
+  },
+  "csv_line_split": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 1027.4
+  },
+  "format_duration": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 432.2
+  },
+  "gcd": {
+   "verified_attempts": 3,
+   "attempts": 3,
+   "seconds": 25.8
+  },
+  "heap": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 812.0
+  },
+  "hex_encode": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 494.2
+  },
+  "is_palindrome": {
+   "verified_attempts": 1,
+   "attempts": 3,
+   "seconds": 307.7
+  },
+  "is_power_of_two": {
+   "verified_attempts": 3,
+   "attempts": 3,
+   "seconds": 32.2
+  },
+  "map": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 1016.6
+  },
+  "mat_mul": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 507.7
+  },
+  "min_max": {
+   "verified_attempts": 1,
+   "attempts": 3,
+   "seconds": 190.5
+  },
+  "parse_duration": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 648.1
+  },
+  "parse_port": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 278.1
+  },
+  "queue": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 1286.9
+  },
+  "slist": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 715.1
+  },
+  "str_count_substr": {
+   "verified_attempts": 2,
+   "attempts": 3,
+   "seconds": 149.8
+  },
+  "str_interleave": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 473.5
+  },
+  "str_repeat": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 383.2
+  },
+  "str_replace_all": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 722.2
+  },
+  "str_reverse_copy": {
+   "verified_attempts": 2,
+   "attempts": 3,
+   "seconds": 162.4
+  },
+  "str_squeeze": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 363.3
+  },
+  "str_wrap": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 623.8
+  },
+  "sum_array": {
+   "verified_attempts": 3,
+   "attempts": 3,
+   "seconds": 54.6
+  },
+  "uint_to_binary": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 213.0
+  },
+  "vec": {
+   "verified_attempts": 0,
+   "attempts": 3,
+   "seconds": 538.6
+  }
+ }
+}
