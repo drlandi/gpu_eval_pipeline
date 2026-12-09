@@ -8,7 +8,7 @@ kernel="$2"
 poll_seconds="${POLL_SECONDS:-30}"
 max_polls="${MAX_POLLS:-40}"
 
-push_log="$(kaggle kernels push -p "$folder" --accelerator NvidiaTeslaT4 -t 600)"
+push_log="$(kaggle kernels push -p "$folder" --accelerator NvidiaTeslaT4 -t "${KERNEL_TIMEOUT:-600}")"
 echo "$push_log"
 # The CLI can report a push error and still exit with code 0.
 if ! grep -q "successfully pushed" <<<"$push_log"; then

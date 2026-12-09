@@ -1,0 +1,10 @@
+{
+  "id": "daniellandi/gpu-eval-pipeline-generate",
+  "title": "gpu-eval-pipeline generate",
+  "code_file": "generate.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true
+}
