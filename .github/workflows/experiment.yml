@@ -3,6 +3,11 @@ name: experiment
 on:
   workflow_dispatch:
     inputs:
+      model:
+        description: Model to test
+        type: choice
+        default: "30b"
+        options: ["30b", "3b"]
       repeats:
         description: Full repeats of the laptop test
         type: choice
@@ -30,14 +35,15 @@ jobs:
       - name: Build the Kaggle script
         env:
           REPEATS: ${{ inputs.repeats }}
-        run: python experiment/build_run.py "$GITHUB_SHA" "$GITHUB_RUN_ID" "$REPEATS"
+          MODEL: ${{ inputs.model }}
+        run: python experiment/build_run.py "$GITHUB_SHA" "$GITHUB_RUN_ID" "$REPEATS" "$MODEL"
       - name: Run on Kaggle
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KERNEL_TIMEOUT: "10800"
           MAX_POLLS: "370"
         run: scripts/run_kernel.sh kaggle/experiment daniellandi/gpu-eval-pipeline-experiment
-      - name: Compare with the laptop
+      - name: Compare with earlier runs
         run: |
           python experiment/report.py output/summary.json "$GITHUB_RUN_ID" > report.md
           cat report.md | tee -a "$GITHUB_STEP_SUMMARY"

@@ -58,3 +58,17 @@ Model hours are time spent waiting for replies. They exclude downloading the mod
 - The saved GPU results hold the judges' verdicts, not the code the model wrote, so these scores cannot be rejudged. Later runs also keep the code.
 
 Raw verdicts and summaries are in [`results/`](results/). Run 1 is GitHub Actions run #3; runs 2 and 3 are the two repeats of run #4.
+
+## Part 2: same computer, bigger model
+
+Written on 2026-12-10, **before** any 30B run.
+
+**Question.** On the same GPU, does a bigger model solve more of the same 36 tasks?
+
+**Kept the same:** the GPU type, llama.cpp commit and server options, harness, tasks, attempts, rounds, temperature, token limit, conventions, norminette and the meaning of "solved".
+
+**What changes:** the model, from Qwen2.5-Coder 3B to Qwen3-Coder 30B-A3B, both Q4_K_M. The 30B file is unsloth's (revision `b7c41a3`), SHA-256 `7a1ef701027b9b2b5ebdbd030a8a960d83fd84a686095a12fc688bd3c7de4dce`. It is also a newer model generation, so a difference cannot be put down to size alone.
+
+**Prediction:** more tasks solved than the 3B's 10 to 12, with more time per run.
+
+**Rules:** 3 runs, every score reported; a difference of 1 or 2 tasks is noise.

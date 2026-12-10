@@ -1,4 +1,4 @@
-"""Runs on Kaggle: the October laptop test, unchanged, on a GPU.
+"""Runs on Kaggle: the October laptop test on a GPU, with a chosen model.
 
 JOB is filled in by experiment/build_run.py. The model file is checked first,
 so a wrong file stops the session before any long work. Unlike the evaluate
@@ -17,9 +17,7 @@ from pathlib import Path
 JOB = json.loads(__JOB__)
 WORK = Path("/tmp/work")
 OUT = Path("/kaggle/working")
-MODEL = WORK / "Qwen2.5-Coder-3B-Instruct-Q4_K_M.gguf"
-MODEL_URL = ("https://huggingface.co/bartowski/"
-             "Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/" + MODEL.name)
+MODEL = WORK / JOB["url"].rsplit("/", 1)[1]
 SERVER = "http://127.0.0.1:8080"
 
 
@@ -29,7 +27,9 @@ def sh(*command, **options):
 
 
 def check_model():
-    urllib.request.urlretrieve(MODEL_URL, MODEL)
+    free = shutil.disk_usage(WORK).free / 1e9
+    print(f"Free disk: {free:.0f} GB, downloading {MODEL.name}", flush=True)
+    urllib.request.urlretrieve(JOB["url"], MODEL)
     digest = hashlib.sha256()
     with MODEL.open("rb") as handle:
         for block in iter(lambda: handle.read(1 << 20), b""):
@@ -90,7 +90,7 @@ def main():
     baseline = json.loads(
         (repo / "experiment" / "laptop_baseline.json").read_text())
     summary = {"run_id": JOB["run_id"], "commit": JOB["commit"],
-               "repeats": []}
+               "model": MODEL.name, "label": JOB["label"], "repeats": []}
     with (OUT / "server.log").open("w") as log:
         process = subprocess.Popen(
             [server, "-m", MODEL, "-ngl", "99", "--port", "8080"],
