@@ -1,6 +1,6 @@
 # gpu_eval_pipeline
 
-> **Work in progress.** The GPU smoke test and the judges work; the first model run is being set up.
+> **Work in progress.** The first experiment is done: [same model on a laptop and on a free GPU](experiment/README.md). It ran about 16 times faster and solved about as many tasks.
 
 Batch evaluation of open LLMs on C programming tasks using free Kaggle T4 GPUs, triggered by GitHub Actions. Scored by tests, sanitizers and norminette, with resumable runs and reports on pass rate, time and GPU hours.
 

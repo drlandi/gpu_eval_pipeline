@@ -32,3 +32,29 @@ The computer. llama.cpp is the laptop's commit `67672dc5b`, built with CUDA inst
 ## Limit
 
 The laptop side is a single historical run of the first 3 attempts, not 3 repeats.
+
+## Results
+
+Added on 2026-12-10, after the three GPU runs. The text above is unchanged.
+
+| Run | Solved | Model hours |
+|---|---|---|
+| Laptop (October) | 11/36 | 4.69 |
+| T4 GPU, run 1 | 12/36 | 0.29 |
+| T4 GPU, run 2 | 12/36 | 0.30 |
+| T4 GPU, run 3 | 10/36 | 0.30 |
+
+**The bigger computer made the model faster, not better.** Generation was 15 to 16 times faster. The GPU scores (10 to 12) include the laptop's 11, as predicted.
+
+- Solved in all three GPU runs: 10 tasks. The laptop solved the same 10, plus `is_palindrome`.
+- Solved in only some GPU runs: `is_palindrome` (2 of 3), `slist` (1) and `uint_to_binary` (1).
+
+Model hours are time spent waiting for replies. They exclude downloading the model and building llama.cpp, so a whole GitHub run took longer.
+
+### What this does not show
+
+- The laptop side is a single historical run.
+- The judging compiler also differs between the two machines, and its version was not recorded (the plan said tool versions would be). norminette, c-formatter-42 and llama.cpp were pinned.
+- The saved GPU results hold the judges' verdicts, not the code the model wrote, so these scores cannot be rejudged. Later runs also keep the code.
+
+Raw verdicts and summaries are in [`results/`](results/). Run 1 is GitHub Actions run #3; runs 2 and 3 are the two repeats of run #4.
