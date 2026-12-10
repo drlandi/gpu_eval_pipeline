@@ -119,6 +119,8 @@ def main():
                 })
                 shutil.copy(run / "results.jsonl",
                             OUT / f"results_{repeat}.jsonl")
+                # Keep every answer the model wrote, so scores can be rechecked.
+                shutil.make_archive(str(OUT / f"answers_{repeat}"), "gztar", run)
                 (OUT / "summary.json").write_text(
                     json.dumps(summary, indent=1))
         finally:
