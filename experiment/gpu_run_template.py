@@ -58,6 +58,7 @@ def build_server():
     sh("git", "-C", source, "checkout", "-q", JOB["llama_commit"])
     sh("cmake", "-S", source, "-B", source / "build", "-DGGML_CUDA=ON",
        "-DCMAKE_BUILD_TYPE=Release", "-DLLAMA_CURL=OFF",
+       "-DLLAMA_BUILD_UI=OFF", "-DLLAMA_USE_PREBUILT_UI=OFF",
        f"-DCUDA_cuda_driver_LIBRARY={cuda_driver()}",
        stdout=subprocess.DEVNULL)
     sh("cmake", "--build", source / "build", "--target", "llama-server",
