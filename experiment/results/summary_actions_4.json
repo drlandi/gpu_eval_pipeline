@@ -1,0 +1,46 @@
+{
+ "run_id": "48527844636",
+ "commit": "3079954858d518d29aa4b6cc68f8100f270e3ba2",
+ "repeats": [
+  {
+   "repeat": 1,
+   "solved": 12,
+   "tasks_total": 36,
+   "solved_tasks": [
+    "add",
+    "array_reverse",
+    "clamp",
+    "count_words",
+    "gcd",
+    "is_palindrome",
+    "is_power_of_two",
+    "min_max",
+    "str_count_substr",
+    "str_reverse_copy",
+    "sum_array",
+    "uint_to_binary"
+   ],
+   "model_seconds": 1063.8,
+   "wall_seconds": 1354.5
+  },
+  {
+   "repeat": 2,
+   "solved": 10,
+   "tasks_total": 36,
+   "solved_tasks": [
+    "add",
+    "array_reverse",
+    "clamp",
+    "count_words",
+    "gcd",
+    "is_power_of_two",
+    "min_max",
+    "str_count_substr",
+    "str_reverse_copy",
+    "sum_array"
+   ],
+   "model_seconds": 1095.0,
+   "wall_seconds": 1422.7
+  }
+ ]
+}
