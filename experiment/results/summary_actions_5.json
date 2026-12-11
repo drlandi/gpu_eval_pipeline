@@ -1,0 +1,37 @@
+{
+ "run_id": "48573424290",
+ "commit": "1b718869ea7e5b5340c96d5aacc9853f0fe795eb",
+ "model": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf",
+ "label": "30B",
+ "repeats": [
+  {
+   "repeat": 1,
+   "solved": 20,
+   "tasks_total": 36,
+   "solved_tasks": [
+    "abs_diff",
+    "add",
+    "array_dup",
+    "array_reverse",
+    "array_rotate",
+    "array_unique_sorted",
+    "clamp",
+    "count_words",
+    "gcd",
+    "is_palindrome",
+    "is_power_of_two",
+    "min_max",
+    "parse_port",
+    "queue",
+    "slist",
+    "str_count_substr",
+    "str_repeat",
+    "sum_array",
+    "uint_to_binary",
+    "vec"
+   ],
+   "model_seconds": 1363.2,
+   "wall_seconds": 1711.2
+  }
+ ]
+}

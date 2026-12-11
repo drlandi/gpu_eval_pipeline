@@ -1,6 +1,6 @@
 # gpu_eval_pipeline
 
-> **Work in progress.** The first experiment is done: [same model on a laptop and on a free GPU](experiment/README.md). It ran about 16 times faster and solved about as many tasks.
+> **Work in progress.** Two experiments are done ([details](experiment/README.md)): the same 3B model on a free GPU ran about 16 times faster than on a laptop and solved about as many tasks; a 30B model on that GPU solved 19 to 20 of 36, against 10 to 12.
 
 Batch evaluation of open LLMs on C programming tasks using free Kaggle T4 GPUs, triggered by GitHub Actions. Scored by tests, sanitizers and norminette, with resumable runs and reports on pass rate, time and GPU hours.
 
