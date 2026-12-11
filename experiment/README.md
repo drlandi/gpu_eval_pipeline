@@ -72,3 +72,22 @@ Written on 2026-12-10, **before** any 30B run.
 **Prediction:** more tasks solved than the 3B's 10 to 12, with more time per run.
 
 **Rules:** 3 runs, every score reported; a difference of 1 or 2 tasks is noise.
+
+### Part 2 results
+
+Added on 2026-12-11, after three 30B runs. The plan above is unchanged.
+
+| Model, same GPU type | Solved, 3 runs | Model time per run |
+|---|---|---|
+| Qwen2.5-Coder 3B | 12, 12, 10 of 36 | about 18 min |
+| Qwen3-Coder 30B-A3B | 20, 19, 19 of 36 | about 23 min |
+
+**The bigger, newer model solved clearly more, taking somewhat longer**, as predicted. The gap (7 to 10 tasks) is well beyond the 1 or 2 treated as noise.
+
+- 19 tasks were solved in all three 30B runs; `abs_diff` in one. 16 were never solved.
+- `str_reverse_copy` was solved by the 3B but never by the 30B.
+- The saved code of every solved attempt was re-judged on another machine (tests with sanitizers, norminette). All were confirmed. Some `vec` answers needed more than 10 seconds there to finish, then passed every test.
+
+**Limit:** model size and model generation changed together, so the gain cannot be put down to size alone.
+
+Verdicts are in [`results/`](results/) as `gpu30b_run_*.jsonl`. Run 1 is GitHub Actions run #5; runs 2 and 3 are the repeats of run #6.
